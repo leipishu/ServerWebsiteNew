@@ -14,7 +14,7 @@ export default defineConfig({
       { text: '服务器教程', link: '/tutorials' },
       { text: '常见错误解决', link: '/troubleshooting' },
       { text: '服务器机器', link: '/machine_list' },
-      { text: '服务器图片集', link: '/img' },
+      { text: '服务器图片集', link: '/img/' },
     ],
 
     sidebar: [
