@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "Leipishu 服务器",
-  description: "二周年庆典🎉",
+  description: "服务器停服",
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [
@@ -14,6 +14,7 @@ export default defineConfig({
       { text: '服务器教程', link: '/tutorials' },
       { text: '常见错误解决', link: '/troubleshooting' },
       { text: '服务器机器', link: '/machine_list' },
+      { text: '服务器图片集', link: '/img' },
     ],
 
     sidebar: [

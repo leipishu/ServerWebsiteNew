@@ -4,8 +4,8 @@ layout: home
 
 hero:
   name: "Leipishu 服务器"
-  text: "二周年庆典🎉"
-  tagline: 1.20.1 服务器第四次重启！
+  text: "暂停运行"
+  tagline: 1.20.1 服务器永远比不会永久关停，期待下次再见
   image:
     src: /2nd.png
     alt: LeipishuServer
@@ -16,26 +16,23 @@ hero:
     - theme: brand
       text: 服务器公告
       link: /notices
+    - theme: brand
+      text: 服务器图片集
+      link: /img
     - theme: alt
       text: 服务器备案
       link: /records
-    - theme: alt
-      text: 服务器教程
-      link: /tutorials
-    - theme: alt
-      text: 常见错误解决
-      link: /troubleshooting
     - theme: alt
       text: 机器列表
       link: /machine_list
 
 features:
-  - icon: 🎂
-    title: 二周年庆典
-    details: 服务器二周年庆典，欢迎大家参与当前研究中心建造活动！
+  - icon: 🛑
+    title: 暂时停止运行
+    details: 服务器暂时停止运行，观影大家游玩匠造之传整合包系列
   - icon: ✨
-    title: 版本
-    details: 1.20.1 JAVA 原版生存
+    title: 上新
+    details: 官网更新图片集，来自玩家和腐竹的摄像，欢迎投稿！图片较多较大，加载可能会有点慢，请耐心等待，支持下载！
   - icon: 📝
     title: 服务器守则
     details: 为了保证服务器玩家都可以有较好的游玩体验，服务器守则再次升级！

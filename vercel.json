@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/img",
+      "destination": "/img/index.html"
+    },
+    {
+      "source": "/img/(.*)",
+      "destination": "/img/index.html"
+    }
+  ]
+}
