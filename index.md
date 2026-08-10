@@ -18,7 +18,7 @@ hero:
       link: /notices
     - theme: brand
       text: 服务器图片集
-      link: /img/
+      link: https://server.leipishu.top/img
     - theme: alt
       text: 服务器备案
       link: /records
