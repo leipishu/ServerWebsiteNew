@@ -10,7 +10,7 @@ description: 常见连接错误及解决方案，快速检测方法！
 ## 常见错误及解决方案
 
 ### 1. **"Connection Timed Out" / 连接超时**
-- ✅ 主地址：`play.leipishu.top`（无端口）  
+- ✅ 主地址：`play.leipishu.com`（无端口）  
   备用地址：`play.simpfun.cn:13808`
 - ✅ 临时关闭防火墙测试（需允许Java通过）
 - 🌐 尝试切换网络（如 WiFi → 手机热点）
@@ -53,7 +53,7 @@ description: 常见连接错误及解决方案，快速检测方法！
 测试服务器连接是否正常，可使用以下命令：
 
 ```bash
-ping play.leipishu.top 
+ping play.leipishu.com 
 ```
 
 ```bash

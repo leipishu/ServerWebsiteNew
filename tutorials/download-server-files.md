@@ -31,11 +31,11 @@ date: 2025-06-24
 
 #### 连接
 
-![页面布局](https://img.leipishu.top/new.png)
+![页面布局](https://img.leipishu.com/new.png)
 
 点击上方红框里的新标签页，随后弹出这个界面
 
-![链接](https://img.leipishu.top/connect.png)
+![链接](https://img.leipishu.com/connect.png)
 
 按照如图所示填写
 
@@ -47,11 +47,11 @@ date: 2025-06-24
 
 填写完成后，点击下方登录
 
-![登录](https://img.leipishu.top/login.png)
+![登录](https://img.leipishu.com/login.png)
 
 连接成功后显示
 
-![成功](https://img.leipishu.top/look.png)
+![成功](https://img.leipishu.com/look.png)
 
 #### 导入本地
 选中服务器文件界面，按键盘`ctrl + A`全选后拖动到另一侧的本地目录
