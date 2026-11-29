@@ -46,7 +46,7 @@ export const homeFeatures: HomeFeature[] = [
   {
     block: 'gold',
     title: '备案系统',
-    desc: '房屋与宠物登记在册后才受公约保护，条目由配置文件驱动。',
+    desc: '房屋与宠物登记在册后才受公约保护，出了纠纷才能追偿。',
     to: '/records',
     tag: '备案',
     span: 'md'
