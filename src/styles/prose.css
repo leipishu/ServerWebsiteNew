@@ -457,7 +457,7 @@
   background: var(--surface);
   border: 2px solid var(--border);
   box-shadow: 5px 5px 0 var(--shadow-soft);
-  transition: border-color 0.2s ease, transform 0.12s steps(2, end);
+  transition: border-color 0.2s ease, transform 0.12s ease;
 }
 
 .mc-card::before {

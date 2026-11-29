@@ -22,7 +22,7 @@ useTheme()
 
 <style>
 .page-enter-active {
-  transition: opacity 0.18s ease, transform 0.18s steps(3, end);
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .page-leave-active {

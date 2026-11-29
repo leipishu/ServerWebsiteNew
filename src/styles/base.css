@@ -38,7 +38,6 @@ body::before {
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
-  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
 }
 
 #app {
@@ -102,9 +101,18 @@ button {
   margin-inline: auto;
 }
 
+/* 更宽的容器，用于首页等需要“铺开”的版块 */
+.container-wide {
+  width: min(100% - 48px, 1440px);
+  margin-inline: auto;
+}
+
 @media (max-width: 640px) {
   .container {
     width: min(100% - 28px, var(--container));
+  }
+  .container-wide {
+    width: min(100% - 28px, 1440px);
   }
 }
 
@@ -133,7 +141,7 @@ button {
 
 .section__title {
   margin: 6px 0 0;
-  font-size: clamp(24px, 3.4vw, 34px);
+  font-size: clamp(27px, 4.2vw, 44px);
   font-weight: 900;
   letter-spacing: 0.01em;
   line-height: 1.25;
@@ -205,8 +213,8 @@ button {
     0 4px 0 var(--btn-edge),
     0 7px 12px var(--shadow-soft);
   transition:
-    transform 0.1s steps(2, end),
-    box-shadow 0.1s steps(2, end),
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
     filter 0.2s ease;
 }
 
@@ -277,9 +285,8 @@ button {
 
 .card--interactive {
   transition:
-    transform 0.12s steps(2, end),
-    border-color 0.2s ease,
-    box-shadow 0.12s steps(2, end);
+    transform 0.16s ease,
+    border-color 0.2s ease;
 }
 
 .card--interactive:hover {
@@ -311,7 +318,7 @@ button {
 }
 
 [data-reveal].is-revealed {
-  animation: block-pop 0.52s steps(5, end) forwards;
+  animation: block-pop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
