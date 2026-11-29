@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/img/",
+      "destination": "/img",
+      "statusCode": 302
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/img",
+      "destination": "/img/index.html"
+    },
+    {
+      "source": "/img/(.*)",
+      "destination": "/img/index.html"
+    }
+  ]
+}

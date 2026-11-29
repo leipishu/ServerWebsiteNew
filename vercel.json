@@ -1,19 +1,16 @@
 {
-  "redirects": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "headers": [
     {
-      "source": "/img/",
-      "destination": "/img",
-      "statusCode": 302
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/img",
-      "destination": "/img/index.html"
-    },
-    {
-      "source": "/img/(.*)",
-      "destination": "/img/index.html"
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
     }
   ]
 }

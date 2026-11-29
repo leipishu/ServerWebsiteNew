@@ -1,0 +1,525 @@
+/* ===========================================================
+   文档排版：把 Markdown 输出打扮成“服务器手册”
+   =========================================================== */
+
+.prose {
+  font-size: 15.5px;
+  line-height: 1.88;
+  color: var(--text);
+  overflow-wrap: break-word;
+  max-width: 780px;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  margin: 0 0 1.1em;
+  color: var(--text-dim);
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.prose em {
+  color: var(--text);
+}
+
+/* ---------- 标题 ---------- */
+
+.prose h2 {
+  position: relative;
+  margin: 2.6em 0 1em;
+  padding-left: 20px;
+  font-size: clamp(19px, 2.4vw, 23px);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.prose h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  background: var(--grass);
+  box-shadow: 0 0 0 2px var(--bg), 2px 2px 0 var(--shadow-soft);
+}
+
+.prose h3 {
+  margin: 1.9em 0 0.6em;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.prose h4 {
+  margin: 1.5em 0 0.5em;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+/* 标题锚点 */
+.prose .header-anchor {
+  margin-left: 0.4em;
+  font-weight: 400;
+  color: var(--text-faint);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.prose h2:hover .header-anchor,
+.prose h3:hover .header-anchor,
+.prose h4:hover .header-anchor,
+.prose .header-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* ---------- 列表 ---------- */
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.45em;
+}
+
+.prose li {
+  margin-bottom: 0.42em;
+  color: var(--text-dim);
+}
+
+.prose li > strong {
+  color: var(--text);
+}
+
+.prose li::marker {
+  color: var(--grass);
+  font-weight: 700;
+}
+
+.prose ul ul,
+.prose ol ol,
+.prose ul ol,
+.prose ol ul {
+  margin: 0.45em 0 0.2em;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+/* ---------- 链接 ---------- */
+
+.prose a {
+  color: var(--grass);
+  text-decoration: none;
+  border-bottom: 2px solid color-mix(in srgb, var(--grass) 45%, transparent);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.prose a:hover {
+  border-bottom-color: var(--grass);
+}
+
+.prose a[target='_blank']::after {
+  content: '↗';
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+/* ---------- 引用 ---------- */
+
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 表格 ---------- */
+
+.table-scroll {
+  margin: 1.5em 0;
+  overflow-x: auto;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--shadow-soft);
+}
+
+.prose .table-scroll > table {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--surface);
+}
+
+.prose thead th {
+  padding: 11px 14px;
+  background: var(--surface-3);
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose tbody td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  vertical-align: top;
+}
+
+.prose tbody tr:first-child td {
+  border-top: 0;
+}
+
+.prose tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+
+.prose tbody tr:hover {
+  background: color-mix(in srgb, var(--surface-3) 80%, transparent);
+}
+
+/* ---------- 代码 ---------- */
+
+.prose :not(pre) > code {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  border-radius: 1px;
+}
+
+.code-block {
+  position: relative;
+  margin: 1.5em 0;
+  padding: 16px 18px;
+  border: 2px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  background: var(--bg-elev);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+  box-shadow: 4px 4px 0 var(--shadow-soft);
+}
+
+.code-block code {
+  font-family: inherit;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.code-block::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 8px;
+  background: var(--surface-3);
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.code-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.code-block:hover .code-copy,
+.code-copy:focus-visible {
+  opacity: 1;
+}
+
+.code-copy:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.code-copy.is-copied {
+  color: var(--grass);
+  border-color: var(--grass);
+}
+
+/* 简易高亮配色，随主题切换 */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: var(--lapis);
+}
+.hljs-string,
+.hljs-attr {
+  color: var(--grass);
+}
+.hljs-number,
+.hljs-literal {
+  color: var(--gold);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--text-faint);
+  font-style: italic;
+}
+.hljs-title,
+.hljs-function {
+  color: var(--diamond);
+}
+.hljs-variable,
+.hljs-params {
+  color: var(--text);
+}
+
+/* ---------- 图片 ---------- */
+
+.prose img {
+  display: block;
+  margin: 1.4em auto;
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow-soft);
+  image-rendering: auto;
+}
+
+/* ---------- 提示容器 ---------- */
+
+.callout {
+  --callout: var(--lapis);
+  margin: 1.5em 0;
+  padding: 15px 18px 15px 20px;
+  border: 2px solid var(--border);
+  border-left: 5px solid var(--callout);
+  background: var(--surface-2);
+  box-shadow: 4px 4px 0 var(--shadow-soft);
+}
+
+.callout--tip {
+  --callout: var(--grass);
+}
+.callout--info {
+  --callout: var(--lapis);
+}
+.callout--warning {
+  --callout: var(--gold);
+}
+.callout--danger {
+  --callout: var(--redstone);
+}
+
+.callout__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--callout);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.callout__title::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--callout);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.callout__body > :first-child {
+  margin-top: 0;
+}
+
+.callout__body > :last-child {
+  margin-bottom: 0;
+}
+
+.callout__body p {
+  color: var(--text-dim);
+}
+
+/* ---------- 折叠块 ---------- */
+
+.details {
+  margin: 1.5em 0;
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+
+.details__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface-2);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.details__summary:hover {
+  background: var(--surface-3);
+}
+
+.details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.details__summary::after {
+  content: '＋';
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--grass);
+}
+
+.details[open] .details__summary::after {
+  content: '－';
+}
+
+.details__body {
+  padding: 4px 16px 14px;
+  border-top: 2px solid var(--border);
+}
+
+.details__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 分隔线 ---------- */
+
+.prose hr {
+  margin: 2.2em 0;
+  border: 0;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--border) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* ===========================================================
+   mc-card：把每个 h3 段落包成一张“物品栏卡片”
+   （用于机器列表、公告、错误排查）
+   =========================================================== */
+
+.mc-card {
+  position: relative;
+  margin: 22px 0;
+  padding: 22px 24px 24px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 5px 5px 0 var(--shadow-soft);
+  transition: border-color 0.2s ease, transform 0.12s ease;
+}
+
+.mc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-top: 2px solid color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.mc-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.mc-card > h3:first-child {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 0 0 12px 24px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text);
+  border-bottom: 2px dashed var(--border);
+}
+
+.mc-card > h3:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.34em;
+  width: 13px;
+  height: 13px;
+  background: var(--grass);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.32), inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.mc-card > h3:first-child .header-anchor {
+  font-size: 13px;
+}
+
+.mc-card > :last-child {
+  margin-bottom: 0;
+}
+
+.mc-card ul {
+  padding-left: 1.15em;
+  margin-bottom: 0;
+}
+
+.mc-card li::marker {
+  color: var(--grass);
+}
+
+.mc-card li + li {
+  margin-top: 0.5em;
+}
+
+@media (max-width: 640px) {
+  .mc-card {
+    padding: 18px 16px;
+  }
+  .prose {
+    font-size: 15px;
+  }
+}

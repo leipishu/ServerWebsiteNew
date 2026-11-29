@@ -1,3 +1,20 @@
-/.vitepress/cache
-/node_modules
-package-lock.json
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+dist-ssr/
+*.local
+
+# editor / os
+.DS_Store
+Thumbs.db
+*.log
+
+# legacy 站点（不参与构建）
+legacy/.vitepress/cache/
+legacy/node_modules/
+
+# 本地工作区元数据
+.workbuddy-ai/

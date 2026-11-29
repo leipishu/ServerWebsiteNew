@@ -1,0 +1,94 @@
+/* ===========================================================
+   设计令牌：像素化配色、字体与尺度
+   深浅双色模式通过 <html data-theme="..."> 切换
+   =========================================================== */
+
+:root {
+  --font-body: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-pixel: 'Silkscreen', 'Courier New', monospace;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+
+  --container: 1180px;
+  --header-h: 68px;
+
+  --step-0: 15px;
+  --step-1: 17px;
+  --step-2: 21px;
+  --step-3: 27px;
+  --step-4: 36px;
+  --step-5: 50px;
+}
+
+/* ---------- 暗色：地下矿洞 ---------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #100e0c;
+  --bg-elev: #16130f;
+  --surface: #1b1712;
+  --surface-2: #221d17;
+  --surface-3: #2c251d;
+
+  --border: #38312a;
+  --border-strong: #544a3c;
+
+  --text: #f1e9db;
+  --text-dim: #b3a795;
+  --text-faint: #877b69;
+
+  --grass: #7cc44c;
+  --grass-deep: #4d8629;
+  --gold: #f0b23c;
+  --gold-deep: #a8761a;
+  --redstone: #d75248;
+  --lapis: #6d96e2;
+  --diamond: #4ed3c4;
+  --dirt: #7a5230;
+
+  --on-accent: #0b1407;
+  --ink: #0a0806;
+
+  --shadow-hard: rgba(0, 0, 0, 0.55);
+  --shadow-soft: rgba(0, 0, 0, 0.34);
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --glass: rgba(16, 14, 12, 0.84);
+  --glow: rgba(124, 196, 76, 0.16);
+}
+
+/* ---------- 亮色：白天的草方块 ---------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #efe8d7;
+  --bg-elev: #f5efdf;
+  --surface: #fbf6e9;
+  --surface-2: #f3ebd8;
+  --surface-3: #e9dfc7;
+
+  --border: #d2c6aa;
+  --border-strong: #a89a7a;
+
+  --text: #2a2317;
+  --text-dim: #5f5545;
+  --text-faint: #8b8070;
+
+  --grass: #4f8f2b;
+  --grass-deep: #35661b;
+  --gold: #b8801a;
+  --gold-deep: #8a5f10;
+  --redstone: #c03b31;
+  --lapis: #3f6bc0;
+  --diamond: #1f8f86;
+  --dirt: #8a5f38;
+
+  --on-accent: #fdfbf4;
+  --ink: #14100a;
+
+  --shadow-hard: rgba(74, 60, 38, 0.32);
+  --shadow-soft: rgba(74, 60, 38, 0.18);
+  --grid-line: rgba(70, 55, 30, 0.055);
+  --glass: rgba(247, 241, 228, 0.88);
+  --glow: rgba(79, 143, 43, 0.12);
+}
