@@ -15,3 +15,6 @@ Thumbs.db
 # legacy 站点（不参与构建）
 legacy/.vitepress/cache/
 legacy/node_modules/
+
+# 本地工作区元数据
+.workbuddy-ai/
