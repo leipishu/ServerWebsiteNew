@@ -11,3 +11,9 @@ declare module '*.md' {
   const doc: DocModule
   export default doc
 }
+
+declare module 'virtual:search-index' {
+  import type { SearchEntry } from '../build/search-index'
+  const index: SearchEntry[]
+  export default index
+}
