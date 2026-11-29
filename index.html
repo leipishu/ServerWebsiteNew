@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#12100d" />
+    <title>Leipishu 服务器 · Minecraft 1.20.1</title>
+    <meta
+      name="description"
+      content="Leipishu 服务器官方网站：服务器准则、公告、备案、教程、常见错误排查、机器列表与图片集。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Leipishu 服务器 · Minecraft 1.20.1" />
+    <meta
+      property="og:description"
+      content="服务器准则、公告、备案、教程、机器列表与图片集，一站式查阅。"
+    />
+    <meta property="og:image" content="/2nd.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // 在首屏渲染前确定主题，避免闪烁
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('lp-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.dataset.theme = theme
+        } catch (e) {
+          /* 忽略隐私模式下的存储异常 */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
