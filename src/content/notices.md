@@ -117,9 +117,9 @@ MCMod 地址：[前往 →](https://www.mcmod.cn/class/9907.html)
 
 #### 下载链接
 
-🔗 主链接：[前往 →](https://www.123865.com/s/O2wzjv-0CtK3?)
+主链接：[前往 →](https://www.123865.com/s/O2wzjv-0CtK3?)
 
-🔗 备用链接：[前往 →](https://www.123684.com/s/O2wzjv-0CtK3?)
+备用链接：[前往 →](https://www.123684.com/s/O2wzjv-0CtK3?)
 
 提取码：`masa`
 

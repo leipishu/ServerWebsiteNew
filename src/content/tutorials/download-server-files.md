@@ -17,11 +17,11 @@ description: 如何在一个服务器关服的时候下载服务器中的文件�
 
 我们这里选用的工具是 `WinSCP`，免费、开源。
 
-> 官网是免费的，MS Store 里好像是 71￥，你要是钱就去赞助一下吧 💵～
+> 官网是免费的，MS Store 里好像是 71￥，你要是钱就去赞助一下吧～
 
-🔗 WinSCP 官网：[前往 →](https://winscp.net/eng/docs/lang:chs)
+WinSCP 官网：[前往 →](https://winscp.net/eng/docs/lang:chs)
 
-🔗 Windows 下载链接：[前往 →](https://winscp.net/download/WinSCP-6.3.7-Setup.exe/download)
+Windows 下载链接：[前往 →](https://winscp.net/download/WinSCP-6.3.7-Setup.exe/download)
 
 注：这个网站国内访问速度很快，下载速度也快，无需加速器等。
 
